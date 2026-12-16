@@ -13,15 +13,15 @@
 %global install_dir     /opt/%{name}
 
 Name:           antigravity-app
-Version:        2.41.0
+Version:        2.41.1
 Release:        1%{?dist}
 Summary:        Google Antigravity App — Agent orchestration platform
 License:        LicenseRef-Google-Antigravity
 URL:            https://antigravity.google/
 
 # The tarballs are downloaded at build time via the .copr/Makefile
-# URL_X64:        https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.0-4809739280973824/linux-x64/Antigravity.tar.gz
-# URL_ARM64:      https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.0-4809739280973824/linux-arm/Antigravity.tar.gz
+# URL_X64:        https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-x64/Antigravity.tar.gz
+# URL_ARM64:      https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-arm/Antigravity.tar.gz
 Source0:        antigravity-app-x64.tar.gz
 Source1:        antigravity-app-arm64.tar.gz
 
@@ -168,6 +168,8 @@ chmod 4755 %{buildroot}%{install_dir}/chrome-sandbox 2>/dev/null || true
 
 # ============================================================================
 %changelog
+* Wed Dec 16 2026 Automated Update <antigravity-rpm@users.noreply.github.com> - 2.41.1-1
+- Update to upstream version 2.41.1
 * Tue Dec 15 2026 Automated Update <antigravity-rpm@users.noreply.github.com> - 2.41.0-1
 - Update to upstream version 2.41.0
 * Sat Dec 12 2026 Automated Update <antigravity-rpm@users.noreply.github.com> - 2.40.0-1
