@@ -13,15 +13,15 @@
 %global install_dir     /opt/%{name}
 
 Name:           antigravity-app
-Version:        2.41.1
+Version:        2.41.2
 Release:        1%{?dist}
 Summary:        Google Antigravity App — Agent orchestration platform
 License:        LicenseRef-Google-Antigravity
 URL:            https://antigravity.google/
 
 # The tarballs are downloaded at build time via the .copr/Makefile
-# URL_X64:        https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-x64/Antigravity.tar.gz
-# URL_ARM64:      https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/linux-arm/Antigravity.tar.gz
+# URL_X64:        https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/linux-x64/Antigravity.tar.gz
+# URL_ARM64:      https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.2-6477684595884032/linux-arm/Antigravity.tar.gz
 Source0:        antigravity-app-x64.tar.gz
 Source1:        antigravity-app-arm64.tar.gz
 
@@ -138,9 +138,9 @@ mkdir -p %{buildroot}%{_datadir}/metainfo
 install -m 644 %{SOURCE4} %{buildroot}%{_datadir}/metainfo/
 
 # Icons (install to standard hicolor theme for KDE/GNOME and legacy pixmaps)
-mkdir -p %{buildroot}%{_datadir}/icons/hicolor/512x512/apps
+mkdir -p %{buildroot}%{_datadir}/icons/hicolor/256x256/apps
 mkdir -p %{buildroot}%{_datadir}/pixmaps
-install -m 644 %{SOURCE6} %{buildroot}%{_datadir}/icons/hicolor/512x512/apps/antigravity-app.png
+install -m 644 %{SOURCE6} %{buildroot}%{_datadir}/icons/hicolor/256x256/apps/antigravity-app.png
 install -m 644 %{SOURCE6} %{buildroot}%{_datadir}/pixmaps/antigravity-app.png
 
 # Ensure chrome-sandbox permissions (SUID)
@@ -163,11 +163,14 @@ chmod 4755 %{buildroot}%{install_dir}/chrome-sandbox 2>/dev/null || true
 %{_datadir}/applications/antigravity-app.desktop
 %{_datadir}/applications/antigravity-app-url-handler.desktop
 %{_datadir}/metainfo/antigravity-app.appdata.xml
-%{_datadir}/icons/hicolor/512x512/apps/antigravity-app.png
+%{_datadir}/icons/hicolor/256x256/apps/antigravity-app.png
 %{_datadir}/pixmaps/antigravity-app.png
 
 # ============================================================================
 %changelog
+* Thu Dec 17 2026 Automated Update <antigravity-rpm@users.noreply.github.com> - 2.41.2-1
+- Update to upstream version 2.41.2
+- Use transparent-background 256x256 PNG icon extracted from official icon.ico
 * Wed Dec 16 2026 Automated Update <antigravity-rpm@users.noreply.github.com> - 2.41.1-1
 - Update to upstream version 2.41.1
 * Tue Dec 15 2026 Automated Update <antigravity-rpm@users.noreply.github.com> - 2.41.0-1
